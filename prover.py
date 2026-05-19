@@ -1,111 +1,180 @@
 """
-prover.py — Stepwise prover combining LLM tactics, Sledgehammer, and cheap defaults.
+prover.py — Stepwise prover with two-layer beam search.
 
-prove(goal) tries each layer in turn, returning the first proof that verifies.
+Layer 0: closing methods (`by X`) from defaults + LLM + sledgehammer.
+Layer 1: structural step + closer (`apply (induct xs) apply auto done` etc.).
 """
 
 from __future__ import annotations
+import re
 import time
 from typing import Optional
 
 from runner import try_proof, call_sledgehammer
-from llm import suggest_tactics
+from llm import suggest_tactics, call_gemini
 
 
-DEFAULT_TACTICS = ["by simp", "by auto", "by blast", "by force"]
+DEFAULT_CLOSERS = ["by simp", "by auto", "by blast", "by force", "by fastforce"]
+DEFAULT_APPLY_CLOSERS = ["auto", "simp", "blast", "force", "fastforce", "metis"]
 
 
-def prove(goal: str, *,
-          imports: str = "Main",
-          n_tactics: int = 5,
-          use_llm: bool = True,
-          use_sledge: bool = True,
-          model: Optional[str] = None,
-          verbose: bool = True) -> dict:
-    """Try to prove `goal`. Returns a dict with success, proof, source, attempts, time_s."""
+_APPLY_PROMPT = """You are an Isabelle/HOL proof assistant.
+
+Goal:
+  lemma "{goal}"
+
+Suggest {n} STRUCTURAL first-step tactics that would make progress on this goal.
+A structural step is what you put after `apply (...)`. Examples:
+  induct xs
+  induction xs
+  induct xs rule: list.induct
+  cases xs
+  cases "x = y"
+  rule ccontr
+  rule iffI
+  intro impI
+
+Output rules:
+- One tactic per line. NO `apply` prefix, NO parentheses, NO `by`.
+- {n} distinct tactics.
+- No commentary, no markdown.
+"""
+
+
+def _suggest_apply_steps(goal: str, *, n: int = 4, model: Optional[str] = None) -> list[str]:
+    prompt = _APPLY_PROMPT.format(goal=goal, n=n)
+    response = call_gemini(prompt, model=model)
+    steps = []
+    seen = set()
+    for raw in response.split("\n"):
+        line = raw.strip()
+        if not line or line.startswith(("#", "```")):
+            continue
+        line = re.sub(r"^[-*0-9.)\s]+", "", line)
+        # Strip accidental `apply` prefixes if model adds them
+        line = re.sub(r"^apply\s+\(?", "", line).rstrip(")")
+        if line and line not in seen:
+            seen.add(line)
+            steps.append(line)
+        if len(steps) >= n:
+            break
+    return steps
+
+
+def beam_prove(goal: str, *,
+               imports: str = "Main",
+               beam_width: int = 4,
+               use_llm: bool = True,
+               use_sledge: bool = True,
+               model: Optional[str] = None,
+               verbose: bool = True) -> dict:
+    """Two-layer beam search prover."""
     start = time.time()
     attempts: list[dict] = []
     tried: set[str] = set()
 
-    def attempt(tac: str, source: str) -> bool:
-        if tac in tried:
+    def attempt(proof: str, source: str, layer: int) -> bool:
+        if proof in tried:
             return False
-        tried.add(tac)
-        r = try_proof(goal, tac, imports=imports)
-        attempts.append({"tactic": tac, "source": source, "ok": r["ok"]})
+        tried.add(proof)
+        r = try_proof(goal, proof, imports=imports)
+        attempts.append({"proof": proof, "source": source, "layer": layer, "ok": r["ok"]})
         if verbose:
-            print(f"    [{source:11}] {tac}  ->  {'OK' if r['ok'] else 'fail'}")
+            short = proof if len(proof) < 70 else proof[:67] + "..."
+            print(f"    [L{layer} {source:11}] {short}  ->  {'OK' if r['ok'] else 'fail'}")
         return r["ok"]
 
-    def success(proof: str, source: str) -> dict:
+    def success(proof: str, source: str, layer: int) -> dict:
         return {
-            "success": True, "proof": proof, "source": source,
+            "success": True, "proof": proof, "source": source, "layer": layer,
             "attempts": attempts, "time_s": time.time() - start,
         }
 
-    # Phase 1: cheap defaults
-    for tac in DEFAULT_TACTICS:
-        if attempt(tac, "default"):
-            return success(tac, "default")
-
-    # Phase 2: LLM suggestions (first pass)
+    # ===== Layer 0: closing methods =====
+    layer0: list[tuple[str, str]] = [(t, "default") for t in DEFAULT_CLOSERS]
     if use_llm:
-        for tac in suggest_tactics(goal, n=n_tactics, model=model):
-            if attempt(tac, "llm"):
-                return success(tac, "llm")
+        for t in suggest_tactics(goal, n=beam_width, model=model):
+            layer0.append((t, "llm"))
 
-    # Phase 3: Sledgehammer
+    for proof, src in layer0[: beam_width + len(DEFAULT_CLOSERS)]:
+        if attempt(proof, src, 0):
+            return success(proof, src, 0)
+
     if use_sledge:
-        sledge_proof = call_sledgehammer(goal, imports=imports)
-        if sledge_proof and attempt(sledge_proof, "sledge"):
-            return success(sledge_proof, "sledge")
+        sp = call_sledgehammer(goal, imports=imports)
+        if sp and attempt(sp, "sledge", 0):
+            return success(sp, "sledge", 0)
 
-    # Phase 4: LLM retry with knowledge of failed tactics
+    # ===== Layer 1: structural step + closer =====
+    if use_llm:
+        apply_steps = _suggest_apply_steps(goal, n=beam_width, model=model)
+    else:
+        apply_steps = ["induct xs", "cases xs"]
+
+    for step in apply_steps:
+        # Try each apply_step combined with each closer
+        for closer in DEFAULT_APPLY_CLOSERS:
+            # `by (STEP) CLOSER` is the compact form of apply STEP apply CLOSER done
+            proof = f"by ({step}) {closer}"
+            if attempt(proof, "beam-d1", 1):
+                return success(proof, "beam-d1", 1)
+        # Also try with explicit apply form (some tactics work this way and not the other)
+        proof = f"apply ({step}) apply auto done"
+        if attempt(proof, "beam-d1-apply", 1):
+            return success(proof, "beam-d1-apply", 1)
+
+    # ===== Layer 2 (light): retry LLM with feedback =====
     if use_llm:
         prev = list(tried)
-        for tac in suggest_tactics(goal, n=n_tactics, prev_tactics=prev, model=model):
-            if attempt(tac, "llm-retry"):
-                return success(tac, "llm-retry")
+        retry = suggest_tactics(goal, n=beam_width, prev_tactics=prev, model=model)
+        for proof in retry:
+            if attempt(proof, "llm-retry", 0):
+                return success(proof, "llm-retry", 0)
 
     return {
-        "success": False, "proof": None, "source": None,
+        "success": False, "proof": None, "source": None, "layer": None,
         "attempts": attempts, "time_s": time.time() - start,
     }
+
+
+# Backwards-compatible alias for solve.py / fill.py callers
+def prove(goal: str, **kwargs) -> dict:
+    return beam_prove(goal, **kwargs)
 
 
 if __name__ == "__main__":
     from runner import shutdown_server
 
     goals = [
-        "1 + 1 = (2::nat)",
-        "rev (rev xs) = xs",
-        "length (xs @ ys) = length xs + length ys",
-        "(a::int) * 2 = a + a",
-        "rev (map f xs) = map f (rev xs)",
-        "A \\<union> B = B \\<union> A",
+        "1 + 1 = (2::nat)",                                # L0 trivial
+        "rev (rev xs) = xs",                                # L0 simp
+        "rev (xs @ ys) = rev ys @ rev xs",                  # L0 or L1 (induct)
+        "length (rev xs) = length xs",                      # L0 simp
+        # The kind of goal where L1 should earn its keep:
+        "map f (rev xs) = rev (map f xs)",                  # may need induct
+        # Slightly harder
+        "foldr (op +) (xs::nat list) 0 = foldl (op +) 0 xs",
     ]
 
     try:
         results = []
         for g in goals:
             print(f"\n=== {g} ===")
-            r = prove(g)
+            r = beam_prove(g)
             tag = "SUCCESS" if r["success"] else "FAILED"
-            print(f"  -> {tag} in {r['time_s']:.1f}s ({len(r['attempts'])} attempts)")
+            print(f"  -> {tag} in {r['time_s']:.1f}s (layer={r['layer']}, attempts={len(r['attempts'])})")
             if r["success"]:
-                print(f"  proof: {r['proof']} (via {r['source']})")
+                print(f"  proof: {r['proof']}  (via {r['source']})")
             results.append({**r, "goal": g})
 
-        # Summary table
         print("\n" + "=" * 70)
-        ok_count = sum(1 for r in results if r["success"])
-        print(f"Solved: {ok_count}/{len(results)}")
-        by_source = {}
+        ok = sum(1 for r in results if r["success"])
+        by_layer = {}
         for r in results:
             if r["success"]:
-                by_source[r["source"]] = by_source.get(r["source"], 0) + 1
-        print("By source:", by_source)
-        print(f"Total time: {sum(r['time_s'] for r in results):.1f}s")
+                by_layer[r["layer"]] = by_layer.get(r["layer"], 0) + 1
+        print(f"Solved: {ok}/{len(results)}")
+        print(f"By layer: {by_layer}")
     finally:
         shutdown_server()
         print("\nDone.")
