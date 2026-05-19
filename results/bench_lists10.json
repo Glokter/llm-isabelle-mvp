@@ -1,0 +1,272 @@
+[
+  {
+    "goal": "rev (rev xs) = xs",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 8.404467105865479
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.201597213745117
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof (induction xs)\n  case Nil\n  show ?case by simp\nnext\n  case (Cons a xs)\n  then show ?case by simp\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 2.1142189502716064
+    }
+  },
+  {
+    "goal": "xs @ [] = xs",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.110090970993042
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by blast",
+      "time_s": 6.309491157531738
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof (induct xs)\n  case Nil\n  show \"[] @ [] = []\" by simp\nnext\n  case (Cons x xs)\n  then show \"(x # xs) @ [] = x # xs\" by simp\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 12.625187873840332
+    }
+  },
+  {
+    "goal": "[] @ xs = xs",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1103179454803467
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.236223936080933
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 13.35079574584961
+    }
+  },
+  {
+    "goal": "rev (xs @ ys) = rev ys @ rev xs",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.112401247024536
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.432947158813477
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof (induct xs)\n  case Nil\n  show ?case by simp\nnext\n  case (Cons x xs)\n  then show ?case by simp\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 2.1121318340301514
+    }
+  },
+  {
+    "goal": "map id xs = xs",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.10959792137146
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.692005157470703
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof (induct xs)\n  case Nil\n  show ?case by simp\nnext\n  case (Cons x xs)\n  then show ?case by simp\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 20.819648027420044
+    }
+  },
+  {
+    "goal": "map f (xs @ ys) = map f xs @ map f ys",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1056509017944336
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.287898778915405
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof (induction xs)\n  case Nil\n  show ?case by simp\nnext\n  case (Cons x xs)\n  then show ?case by simp\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 2.1190431118011475
+    }
+  },
+  {
+    "goal": "map f (rev xs) = rev (map f xs)",
+    "defaults": {
+      "success": false,
+      "proof": null,
+      "time_s": 10.551077127456665
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by (metis rev_map)",
+      "time_s": 6.496011018753052
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof (induct xs)\n  case Nil\n  show ?case by simp\nnext\n  case (Cons x xs)\n  then show ?case by simp\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 14.01303505897522
+    }
+  },
+  {
+    "goal": "length (xs @ ys) = length xs + length ys",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1112220287323
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.633155822753906
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof (induct xs)\n  case Nil\n  show ?case by simp\nnext\n  case (Cons x xs)\n  then show ?case by simp\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 2.1129770278930664
+    }
+  },
+  {
+    "goal": "length (rev xs) = length xs",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.112467050552368
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.581921100616455
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof (induct xs)\n  case Nil\n  show ?case by simp\nnext\n  case (Cons x xs)\n  then show ?case by simp\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 17.210832118988037
+    }
+  },
+  {
+    "goal": "take (length xs) (xs @ ys) = xs",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.109433174133301
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.629947185516357
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof (induction xs)\n  case Nil\n  show ?case by simp\nnext\n  case (Cons x xs)\n  then show ?case by simp\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 35.8798131942749
+    }
+  }
+]
