@@ -113,6 +113,16 @@ Output rules:
 - Each line MUST start with "by", "using", or "proof".
 - No commentary, no markdown, no numbering, no explanations.
 """
+
+    # Premise hints from TF-IDF retrieval over HOL library lemmas
+    try:
+        from premise import select_premises, format_for_prompt
+        _premises = select_premises(goal, k=5)
+        if _premises:
+            prompt = prompt + "\n" + format_for_prompt(_premises) + "\n"
+    except Exception:
+        pass
+
     response = call_gemini(prompt, model=model)
     return _parse_tactics(response, n)
 

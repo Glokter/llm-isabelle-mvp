@@ -71,10 +71,35 @@ def _clean(text: str) -> str:
     return "\n".join(lines)
 
 
-def generate_outline(goal: str, *, model: Optional[str] = None) -> str:
+def generate_outline(goal: str, *, model: Optional[str] = None, use_rag: bool = True) -> str:
     """Generate an Isar outline (proof body only) for the given goal.
-    If the LLM returns nothing usable, fall back to `sorry` so Fill can take over."""
-    prompt = _OUTLINE_PROMPT.format(goal=goal)
+    If the LLM returns nothing usable, fall back to `sorry` so Fill can take over.
+
+    use_rag: retrieve similar exemplars from rag.py and inject them as additional
+             few-shot context for the LLM."""
+    rag_block = ""
+    if use_rag:
+        try:
+            from rag import retrieve, format_few_shot
+            hits = retrieve(goal, k=3)
+            if hits:
+                rag_block = (
+                    "\n\nRetrieved similar exemplars (use as structure reference):\n"
+                    + format_few_shot(hits)
+                    + "\n"
+                )
+        except Exception:
+            pass  # RAG failure must never break the planner
+
+    premise_block = ""
+    try:
+        from premise import select_premises, format_for_prompt
+        premises = select_premises(goal, k=5)
+        if premises:
+            premise_block = "\n\n" + format_for_prompt(premises) + "\n"
+    except Exception:
+        pass
+    prompt = _OUTLINE_PROMPT.format(goal=goal) + rag_block + premise_block
     response = call_gemini(prompt, model=model)
     cleaned = _clean(response)
     return cleaned if cleaned else "sorry"

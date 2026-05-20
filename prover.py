@@ -12,6 +12,7 @@ from typing import Optional
 
 from runner import try_proof, call_sledgehammer
 from llm import suggest_tactics, call_gemini
+from reranker import rerank
 
 
 DEFAULT_CLOSERS = ["by simp", "by auto", "by blast", "by force", "by fastforce"]
