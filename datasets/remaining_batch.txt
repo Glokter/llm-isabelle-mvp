@@ -1,0 +1,55 @@
+# --- Nat (9 goals, type-annotated) ---
+(0::nat) + n = n
+(n::nat) + 0 = n
+(n::nat) + m = m + n
+(n::nat) + (m + k) = (n + m) + k
+(n::nat) * 0 = 0
+(0::nat) * n = 0
+(n::nat) * m = m * n
+Suc n = n + (1::nat)
+(n::nat) \<le> n + m
+
+# --- Sets (8 goals, type-annotated) ---
+(A::'a set) \<union> B = B \<union> A
+(A::'a set) \<inter> B = B \<inter> A
+(A::'a set) \<union> (B \<union> C) = (A \<union> B) \<union> C
+(A::'a set) \<inter> (B \<inter> C) = (A \<inter> B) \<inter> C
+(A::'a set) \<inter> (B \<union> C) = (A \<inter> B) \<union> (A \<inter> C)
+(A::'a set) \<subseteq> A
+(A::'a set) \<subseteq> B \<Longrightarrow> B \<subseteq> C \<Longrightarrow> A \<subseteq> C
+(A::'a set) \<union> {} = A
+
+# --- Logic (5 goals) ---
+P \<and> Q \<Longrightarrow> Q \<and> P
+P \<or> Q \<Longrightarrow> Q \<or> P
+(P \<longrightarrow> Q) = (\<not> P \<or> Q)
+\<not> \<not> P \<Longrightarrow> P
+(P \<and> (Q \<or> R)) = ((P \<and> Q) \<or> (P \<and> R))
+
+# --- Medium synthetic (26 goals) ---
+(P0 \<longrightarrow> Q0) \<and> (Q0 \<longrightarrow> R0) \<and> (R0 \<longrightarrow> S0) \<longrightarrow> (P0 \<longrightarrow> S0)
+(\<not> P0 \<longrightarrow> \<not> Q0) \<longrightarrow> (Q0 \<longrightarrow> P0)
+(P0 \<longleftrightarrow> Q0) \<longrightarrow> (Q0 \<longleftrightarrow> P0)
+(P0 \<longleftrightarrow> Q0) \<and> (Q0 \<longleftrightarrow> R0) \<longrightarrow> (P0 \<longleftrightarrow> R0)
+((P0 \<or> Q0) \<longrightarrow> R0) \<longleftrightarrow> ((P0 \<longrightarrow> R0) \<and> (Q0 \<longrightarrow> R0))
+(P0 \<longrightarrow> (Q0 \<and> R0)) \<longleftrightarrow> ((P0 \<longrightarrow> Q0) \<and> (P0 \<longrightarrow> R0))
+\<not> (P0 \<longleftrightarrow> \<not> P0)
+(P0 \<or> Q0) \<and> (\<not> P0 \<or> R0) \<longrightarrow> (Q0 \<or> R0)
+(P0 \<longrightarrow> Q0) \<or> (Q0 \<longrightarrow> P0)
+(P0 \<longrightarrow> Q0) \<longrightarrow> (\<not> Q0 \<longrightarrow> \<not> P0)
+(\<forall>x. P x \<longrightarrow> Q x) \<and> (\<forall>x. Q x \<longrightarrow> R x) \<longrightarrow> (\<forall>x. P x \<longrightarrow> R x)
+(\<forall>x. P x \<or> Q x) \<longrightarrow> (\<forall>x. P x) \<or> (\<exists>x. Q x)
+(\<exists>x. P x \<and> Q x) \<longrightarrow> (\<exists>x. P x) \<and> (\<exists>x. Q x)
+\<not> (\<exists>x. P x) \<longleftrightarrow> (\<forall>x. \<not> P x)
+\<not> (\<forall>x. P x) \<longleftrightarrow> (\<exists>x. \<not> P x)
+(\<forall>x. \<not> P x) \<longrightarrow> \<not> (\<exists>x. P x)
+(\<forall>x. P x \<longleftrightarrow> Q x) \<longrightarrow> ((\<forall>x. P x) \<longleftrightarrow> (\<forall>x. Q x))
+(\<forall>x. P x \<longleftrightarrow> Q x) \<longrightarrow> ((\<exists>x. P x) \<longleftrightarrow> (\<exists>x. Q x))
+(\<exists>x. P x) \<longrightarrow> \<not> (\<forall>x. \<not> P x)
+(\<forall>x y. R x y) \<longrightarrow> (\<forall>x. R x x)
+(P0 \<or> Q0) \<and> (P0 \<or> R0) \<longleftrightarrow> (P0 \<or> (Q0 \<and> R0))
+(P0 \<and> Q0) \<or> (P0 \<and> R0) \<longleftrightarrow> (P0 \<and> (Q0 \<or> R0))
+\<not> (P0 \<and> Q0) \<longleftrightarrow> (\<not> P0 \<or> \<not> Q0)
+\<not> (P0 \<or> Q0) \<longleftrightarrow> (\<not> P0 \<and> \<not> Q0)
+(P0 \<longrightarrow> Q0) \<longleftrightarrow> (\<not> P0 \<or> Q0)
+P0 \<or> \<not> P0

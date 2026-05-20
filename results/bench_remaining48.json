@@ -1,0 +1,1580 @@
+[
+  {
+    "goal": "(0::nat) + n = n",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.0850632190704346
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 4.227626800537109
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 14.763320207595825
+    }
+  },
+  {
+    "goal": "(n::nat) + 0 = n",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1111600399017334
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 6.478748798370361
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 15.504696130752563
+    }
+  },
+  {
+    "goal": "(n::nat) + m = m + n",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.107578992843628
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 6.5127482414245605
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 14.509011030197144
+    }
+  },
+  {
+    "goal": "(n::nat) + (m + k) = (n + m) + k",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1116433143615723
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 6.431518077850342
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.854010105133057
+    }
+  },
+  {
+    "goal": "(n::nat) * 0 = 0",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.114220142364502
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.458484888076782
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 15.199198961257935
+    }
+  },
+  {
+    "goal": "(0::nat) * n = 0",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.113452911376953
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.510523319244385
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.121391296386719
+    }
+  },
+  {
+    "goal": "(n::nat) * m = m * n",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1248230934143066
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.463321924209595
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.220804691314697
+    }
+  },
+  {
+    "goal": "Suc n = n + (1::nat)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1162188053131104
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 6.447729110717773
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.152090311050415
+    }
+  },
+  {
+    "goal": "(n::nat) \\<le> n + m",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1123547554016113
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.682172060012817
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 12.818130016326904
+    }
+  },
+  {
+    "goal": "(A::'a set) \\<union> B = B \\<union> A",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.227013826370239
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by blast",
+      "time_s": 6.455670118331909
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 15.347383975982666
+    }
+  },
+  {
+    "goal": "(A::'a set) \\<inter> B = B \\<inter> A",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.233610153198242
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by blast",
+      "time_s": 6.595803737640381
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 15.17214298248291
+    }
+  },
+  {
+    "goal": "(A::'a set) \\<union> (B \\<union> C) = (A \\<union> B) \\<union> C",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.226832866668701
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by blast",
+      "time_s": 6.663967847824097
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 16.143078088760376
+    }
+  },
+  {
+    "goal": "(A::'a set) \\<inter> (B \\<inter> C) = (A \\<inter> B) \\<inter> C",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.2258360385894775
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by blast",
+      "time_s": 6.560729026794434
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 15.637745141983032
+    }
+  },
+  {
+    "goal": "(A::'a set) \\<inter> (B \\<union> C) = (A \\<inter> B) \\<union> (A \\<inter> C)",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.224832057952881
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 6.534917116165161
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 15.086584091186523
+    }
+  },
+  {
+    "goal": "(A::'a set) \\<subseteq> A",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1141459941864014
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.540937900543213
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 14.378642082214355
+    }
+  },
+  {
+    "goal": "(A::'a set) \\<subseteq> B \\<Longrightarrow> B \\<subseteq> C \\<Longrightarrow> A \\<subseteq> C",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.115772247314453
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by order",
+      "time_s": 6.771545886993408
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.733091115951538
+    }
+  },
+  {
+    "goal": "(A::'a set) \\<union> {} = A",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.106010913848877
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 6.61362099647522
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.569488048553467
+    }
+  },
+  {
+    "goal": "P \\<and> Q \\<Longrightarrow> Q \\<and> P",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.120330810546875
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by satx",
+      "time_s": 4.22913384437561
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.570480823516846
+    }
+  },
+  {
+    "goal": "P \\<or> Q \\<Longrightarrow> Q \\<or> P",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.226940870285034
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by satx",
+      "time_s": 4.2264251708984375
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 16.030928134918213
+    }
+  },
+  {
+    "goal": "(P \\<longrightarrow> Q) = (\\<not> P \\<or> Q)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1155850887298584
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.227323055267334
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.4635169506073
+    }
+  },
+  {
+    "goal": "\\<not> \\<not> P \\<Longrightarrow> P",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.116948127746582
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.2336342334747314
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.10149097442627
+    }
+  },
+  {
+    "goal": "(P \\<and> (Q \\<or> R)) = ((P \\<and> Q) \\<or> (P \\<and> R))",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.23168683052063
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by blast",
+      "time_s": 4.1446709632873535
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 16.865822076797485
+    }
+  },
+  {
+    "goal": "(P0 \\<longrightarrow> Q0) \\<and> (Q0 \\<longrightarrow> R0) \\<and> (R0 \\<longrightarrow> S0) \\<longrightarrow> (P0 \\<longrightarrow> S0)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1156740188598633
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by satx",
+      "time_s": 4.222608327865601
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.618289947509766
+    }
+  },
+  {
+    "goal": "(\\<not> P0 \\<longrightarrow> \\<not> Q0) \\<longrightarrow> (Q0 \\<longrightarrow> P0)",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.22293496131897
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by linarith",
+      "time_s": 4.2241530418396
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 14.272074937820435
+    }
+  },
+  {
+    "goal": "(P0 \\<longleftrightarrow> Q0) \\<longrightarrow> (Q0 \\<longleftrightarrow> P0)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.113708734512329
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.2387871742248535
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.63174033164978
+    }
+  },
+  {
+    "goal": "(P0 \\<longleftrightarrow> Q0) \\<and> (Q0 \\<longleftrightarrow> R0) \\<longrightarrow> (P0 \\<longleftrightarrow> R0)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.113898992538452
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by satx",
+      "time_s": 4.2237420082092285
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 14.751240968704224
+    }
+  },
+  {
+    "goal": "((P0 \\<or> Q0) \\<longrightarrow> R0) \\<longleftrightarrow> ((P0 \\<longrightarrow> R0) \\<and> (Q0 \\<longrightarrow> R0))",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1179728507995605
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.17982292175293
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 14.433607816696167
+    }
+  },
+  {
+    "goal": "(P0 \\<longrightarrow> (Q0 \\<and> R0)) \\<longleftrightarrow> ((P0 \\<longrightarrow> Q0) \\<and> (P0 \\<longrightarrow> R0))",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.232182741165161
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by satx",
+      "time_s": 4.2273149490356445
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 16.0887451171875
+    }
+  },
+  {
+    "goal": "\\<not> (P0 \\<longleftrightarrow> \\<not> P0)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.112046003341675
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.243199825286865
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 14.04435920715332
+    }
+  },
+  {
+    "goal": "(P0 \\<or> Q0) \\<and> (\\<not> P0 \\<or> R0) \\<longrightarrow> (Q0 \\<or> R0)",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.222488880157471
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by satx",
+      "time_s": 4.2200329303741455
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 15.607584953308105
+    }
+  },
+  {
+    "goal": "(P0 \\<longrightarrow> Q0) \\<or> (Q0 \\<longrightarrow> P0)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1112120151519775
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 4.112735033035278
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 14.710654973983765
+    }
+  },
+  {
+    "goal": "(P0 \\<longrightarrow> Q0) \\<longrightarrow> (\\<not> Q0 \\<longrightarrow> \\<not> P0)",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.230387926101685
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by satx",
+      "time_s": 4.236209869384766
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 15.880741119384766
+    }
+  },
+  {
+    "goal": "(\\<forall>x. P x \\<longrightarrow> Q x) \\<and> (\\<forall>x. Q x \\<longrightarrow> R x) \\<longrightarrow> (\\<forall>x. P x \\<longrightarrow> R x)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.115654230117798
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.232813119888306
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 14.846158981323242
+    }
+  },
+  {
+    "goal": "(\\<forall>x. P x \\<or> Q x) \\<longrightarrow> (\\<forall>x. P x) \\<or> (\\<exists>x. Q x)",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.229911804199219
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 6.328894853591919
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 15.588238716125488
+    }
+  },
+  {
+    "goal": "(\\<exists>x. P x \\<and> Q x) \\<longrightarrow> (\\<exists>x. P x) \\<and> (\\<exists>x. Q x)",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.230937957763672
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by blast",
+      "time_s": 9.29615306854248
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 16.776483058929443
+    }
+  },
+  {
+    "goal": "\\<not> (\\<exists>x. P x) \\<longleftrightarrow> (\\<forall>x. \\<not> P x)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1147079467773438
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 4.190386056900024
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 12.819801092147827
+    }
+  },
+  {
+    "goal": "\\<not> (\\<forall>x. P x) \\<longleftrightarrow> (\\<exists>x. \\<not> P x)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1134939193725586
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.234431982040405
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.561683177947998
+    }
+  },
+  {
+    "goal": "(\\<forall>x. \\<not> P x) \\<longrightarrow> \\<not> (\\<exists>x. P x)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.109786033630371
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.231313228607178
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.773799896240234
+    }
+  },
+  {
+    "goal": "(\\<forall>x. P x \\<longleftrightarrow> Q x) \\<longrightarrow> ((\\<forall>x. P x) \\<longleftrightarrow> (\\<forall>x. Q x))",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1168479919433594
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.14250373840332
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.221203088760376
+    }
+  },
+  {
+    "goal": "(\\<forall>x. P x \\<longleftrightarrow> Q x) \\<longrightarrow> ((\\<exists>x. P x) \\<longleftrightarrow> (\\<exists>x. Q x))",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1157257556915283
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.23450493812561
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.396867990493774
+    }
+  },
+  {
+    "goal": "(\\<exists>x. P x) \\<longrightarrow> \\<not> (\\<forall>x. \\<not> P x)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.115906238555908
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.226905822753906
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 12.82447624206543
+    }
+  },
+  {
+    "goal": "(\\<forall>x y. R x y) \\<longrightarrow> (\\<forall>x. R x x)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1109650135040283
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.183974027633667
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.032440900802612
+    }
+  },
+  {
+    "goal": "(P0 \\<or> Q0) \\<and> (P0 \\<or> R0) \\<longleftrightarrow> (P0 \\<or> (Q0 \\<and> R0))",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.22787618637085
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by blast",
+      "time_s": 4.2341461181640625
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 15.563658237457275
+    }
+  },
+  {
+    "goal": "(P0 \\<and> Q0) \\<or> (P0 \\<and> R0) \\<longleftrightarrow> (P0 \\<and> (Q0 \\<or> R0))",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.236838102340698
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by linarith",
+      "time_s": 4.1251749992370605
+    },
+    "ours": {
+      "success": true,
+      "outline": "by auto",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 14.690001010894775
+    }
+  },
+  {
+    "goal": "\\<not> (P0 \\<and> Q0) \\<longleftrightarrow> (\\<not> P0 \\<or> \\<not> Q0)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.120227813720703
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 4.227257966995239
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.142175912857056
+    }
+  },
+  {
+    "goal": "\\<not> (P0 \\<or> Q0) \\<longleftrightarrow> (\\<not> P0 \\<and> \\<not> Q0)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1105618476867676
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by satx",
+      "time_s": 4.243440866470337
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 15.102248907089233
+    }
+  },
+  {
+    "goal": "(P0 \\<longrightarrow> Q0) \\<longleftrightarrow> (\\<not> P0 \\<or> Q0)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1156563758850098
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.227999925613403
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.787544250488281
+    }
+  },
+  {
+    "goal": "P0 \\<or> \\<not> P0",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.108422040939331
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.231075763702393
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 13.631057024002075
+    }
+  }
+]
