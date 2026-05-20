@@ -9,6 +9,38 @@ Our system:
 """
 
 from __future__ import annotations
+
+import signal
+from contextlib import contextmanager
+
+
+@contextmanager
+def _time_limit(seconds: int):
+    """Hard wall-clock timeout using SIGALRM (Unix only). Raises TimeoutError."""
+    def _handler(signum, frame):
+        raise TimeoutError(f"Phase exceeded {seconds}s wall clock")
+    old = signal.signal(signal.SIGALRM, _handler)
+    signal.alarm(seconds)
+    try:
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
+
+
+def _safe_run(func, *args, timeout_s: int = 90, **kwargs):
+    """Call func with a wall-clock timeout. On timeout, returns a uniform 'timeout' result."""
+    import time
+    start = time.time()
+    try:
+        with _time_limit(timeout_s):
+            return func(*args, **kwargs)
+    except TimeoutError:
+        return {"success": False, "proof": None, "time_s": time.time() - start, "timeout": True}
+    except Exception as e:
+        return {"success": False, "proof": None, "time_s": time.time() - start, "error": str(e)}
+
+
 import argparse
 import json
 import re
@@ -16,7 +48,7 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from runner import try_proof, call_sledgehammer, shutdown_server
+from runner import try_proof, call_sledgehammer, call_quickcheck, shutdown_server
 from solve import solve
 
 
@@ -73,9 +105,26 @@ def run_benchmark(goals_file: str, *,
         short = goal if len(goal) < 70 else goal[:67] + "..."
         print(f"\n[{i}/{len(goals)}] {short}")
 
-        b_def = baseline_defaults(goal, imports=imports)
-        b_sl = baseline_sledge(goal, imports=imports)
-        ours = solve(goal, imports=imports, model=model, verbose=False)
+        # Counter-example pre-check: skip false lemmas quickly
+        try:
+            ce = call_quickcheck(goal, imports=imports)
+        except Exception as _e:
+            ce = {"has_counterexample": False}
+        if ce.get("has_counterexample"):
+            print(f"  [quickcheck] counter-example found; skipping false lemma")
+            results.append({
+                "goal": goal,
+                "false_lemma": True,
+                "evidence": ce.get("evidence", "")[:300] if ce.get("evidence") else "",
+                "defaults": {"success": False, "skipped": True},
+                "sledge": {"success": False, "skipped": True},
+                "ours": {"success": False, "skipped": True},
+            })
+            continue
+
+        b_def = _safe_run(baseline_defaults, goal, imports=imports, timeout_s=60)
+        b_sl = _safe_run(baseline_sledge, goal, imports=imports, timeout_s=90)
+        ours = _safe_run(solve, goal, imports=imports, model=model, verbose=False, timeout_s=180)
 
         results.append({"goal": goal, "defaults": b_def, "sledge": b_sl, "ours": ours})
 
@@ -91,14 +140,14 @@ def run_benchmark(goals_file: str, *,
     n = len(results)
     summary = {
         "n_goals": n,
-        "defaults": sum(1 for r in results if r["defaults"]["success"]),
-        "sledge":   sum(1 for r in results if r["sledge"]["success"]),
-        "ours":     sum(1 for r in results if r["ours"]["success"]),
+        "defaults": sum(1 for r in results if r.get("defaults", {}).get("success")),
+        "sledge":   sum(1 for r in results if r.get("sledge", {}).get("success")),
+        "ours":     sum(1 for r in results if r.get("ours", {}).get("success")),
     }
     # Coverage stats: goals solved by ours that the baselines missed
     only_ours = sum(
         1 for r in results
-        if r["ours"]["success"] and not r["sledge"]["success"] and not r["defaults"]["success"]
+        if r.get("ours", {}).get("success") and not r.get("sledge", {}).get("success") and not r.get("defaults", {}).get("success")
     )
     summary["only_ours"] = only_ours
 

@@ -1,0 +1,431 @@
+[
+  {
+    "goal": "(\u2200x0. P0 x0 \u27f6 Q0 x0) \u27f6 ((\u2203x0. P0 x0) \u27f6 (\u2203x0. Q0 x0))",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 9.312674760818481
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by blast",
+      "time_s": 4.223637104034424
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof\n  assume h: \"\u2200x0. P0 x0 \u27f6 Q0 x0\"\n  show \"(\u2203x0. P0 x0) \u27f6 (\u2203x0. Q0 x0)\"\n  proof\n    assume \"\u2203x0. P0 x0\"\n    then obtain a where \"P0 a\" ..\n    with h have \"Q0 a\" by blast\n    then show \"\u2203x0. Q0 x0\" ..\n  qed\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 39.58901286125183
+    }
+  },
+  {
+    "goal": "(\u2200x1. P1 x1) \u27f6 ((\u2203x1. Q1 x1) \u27f6 (\u2203x1. P1 x1 \u2227 Q1 x1))",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.107754945755005
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.222118139266968
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof\n  assume \"\u2200x1. P1 x1\"\n  show \"(\u2203x1. Q1 x1) \u27f6 (\u2203x1. P1 x1 \u2227 Q1 x1)\"\n  proof\n    assume \"\u2203x1. Q1 x1\"\n    then obtain a where \"Q1 a\" ..\n    with `\u2200x1. P1 x1` have \"P1 a \u2227 Q1 a\" by blast\n    then show \"\u2203x1. P1 x1 \u2227 Q1 x1\" ..\n  qed\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 42.78908586502075
+    }
+  },
+  {
+    "goal": "(\u2200x2. P2 x2 \u27f6 Q2 x2) \u27f7 (\u00ac (\u2203x2. P2 x2 \u2227 \u00ac Q2 x2))",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.10892915725708
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 4.22816801071167
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 78.80877208709717
+    }
+  },
+  {
+    "goal": "(\u2203x3. P3 x3 \u2228 Q3 x3) \u27f7 ((\u2203x3. P3 x3) \u2228 (\u2203x3. Q3 x3))",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.227972030639648
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by blast",
+      "time_s": 8.127945899963379
+    },
+    "ours": {
+      "success": true,
+      "outline": "by blast",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 61.91737604141235
+    }
+  },
+  {
+    "goal": "((\u2200x4. P4 x4) \u2227 (\u2200x4. Q4 x4)) \u27f6 (\u2200x4. P4 x4 \u2227 Q4 x4)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.11628794670105
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.217087030410767
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof\n  assume assms: \"(\u2200x4. P4 x4) \u2227 (\u2200x4. Q4 x4)\"\n  show \"\u2200x4. P4 x4 \u2227 Q4 x4\"\n  proof\n    fix x4\n    from assms show \"P4 x4 \u2227 Q4 x4\" by blast\n  qed\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 42.98621392250061
+    }
+  },
+  {
+    "goal": "(\u00ac (\u2203x5. P5 x5)) \u27f7 (\u2200x5. \u00ac P5 x5)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1139931678771973
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 4.224982023239136
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "repair"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        },
+        {
+          "stage": "repair",
+          "ok": true,
+          "repair_stage": "local"
+        }
+      ],
+      "time_s": 127.87047910690308
+    }
+  },
+  {
+    "goal": "(((A6 \u27f6 B6) \u2227 (B6 \u27f6 C6)) \u27f6 (A6 \u27f6 C6))",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.113039016723633
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by satx",
+      "time_s": 4.224216938018799
+    },
+    "ours": {
+      "success": true,
+      "outline": "by blast",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 26.693695068359375
+    }
+  },
+  {
+    "goal": "((A7 \u27f6 B7) \u27f7 (\u00acA7 \u2228 B7))",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1038620471954346
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by argo",
+      "time_s": 4.215965986251831
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof\n  assume \"A7 \u27f6 B7\"\n  then show \"\u00acA7 \u2228 B7\" by blast\nnext\n  assume \"\u00acA7 \u2228 B7\"\n  then show \"A7 \u27f6 B7\" by blast\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 48.10066485404968
+    }
+  },
+  {
+    "goal": "(\u2200x8. P8 x8 \u27f6 Q8 x8) \u27f6 ((\u2203x8. P8 x8) \u27f6 (\u2203x8. Q8 x8))",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.2302892208099365
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by blast",
+      "time_s": 6.852601051330566
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof\n  assume 1: \"\u2200x8. P8 x8 \u27f6 Q8 x8\"\n  show \"(\u2203x8. P8 x8) \u27f6 (\u2203x8. Q8 x8)\"\n  proof\n    assume \"\u2203x8. P8 x8\"\n    then obtain x8 where \"P8 x8\" ..\n    with 1 have \"Q8 x8\" by blast\n    then show \"\u2203x8. Q8 x8\" ..\n  qed\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 44.94443082809448
+    }
+  },
+  {
+    "goal": "(\u2200x9. P9 x9) \u27f6 ((\u2203x9. Q9 x9) \u27f6 (\u2203x9. P9 x9 \u2227 Q9 x9))",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1086602210998535
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.217814922332764
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof\n  assume \"\u2200x9. P9 x9\"\n  show \"(\u2203x9. Q9 x9) \u27f6 (\u2203x9. P9 x9 \u2227 Q9 x9)\"\n  proof\n    assume \"\u2203x9. Q9 x9\"\n    then obtain x9 where \"Q9 x9\" ..\n    with \u2039\u2200x9. P9 x9\u203a show \"\u2203x9. P9 x9 \u2227 Q9 x9\" by blast\n  qed\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 53.42418718338013
+    }
+  },
+  {
+    "goal": "(\u2200x10. P10 x10 \u27f6 Q10 x10) \u27f7 (\u00ac (\u2203x10. P10 x10 \u2227 \u00ac Q10 x10))",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1084671020507812
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.2249438762664795
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof\n  assume \"\u2200x10. P10 x10 \u27f6 Q10 x10\"\n  then show \"\u00ac (\u2203x10. P10 x10 \u2227 \u00ac Q10 x10)\" by blast\nnext\n  assume \"\u00ac (\u2203x10. P10 x10 \u2227 \u00ac Q10 x10)\"\n  then show \"\u2200x10. P10 x10 \u27f6 Q10 x10\" by blast\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 32.45806622505188
+    }
+  },
+  {
+    "goal": "(\u2203x11. P11 x11 \u2228 Q11 x11) \u27f7 ((\u2203x11. P11 x11) \u2228 (\u2203x11. Q11 x11))",
+    "defaults": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 4.215692043304443
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by auto",
+      "time_s": 8.219919919967651
+    },
+    "ours": {
+      "success": true,
+      "outline": "proof\n  assume \"\u2203x11. P11 x11 \u2228 Q11 x11\"\n  then show \"(\u2203x11. P11 x11) \u2228 (\u2203x11. Q11 x11)\" by blast\nnext\n  assume \"(\u2203x11. P11 x11) \u2228 (\u2203x11. Q11 x11)\"\n  then show \"\u2203x11. P11 x11 \u2228 Q11 x11\" by blast\nqed",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 21.112781763076782
+    }
+  },
+  {
+    "goal": "((\u2200x12. P12 x12) \u2227 (\u2200x12. Q12 x12)) \u27f6 (\u2200x12. P12 x12 \u2227 Q12 x12)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.104995012283325
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.364036321640015
+    },
+    "ours": {
+      "success": true,
+      "outline": "by blast",
+      "needed": [
+        "outline"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 0
+        }
+      ],
+      "time_s": 25.34256100654602
+    }
+  },
+  {
+    "goal": "(\u00ac (\u2203x13. P13 x13)) \u27f7 (\u2200x13. \u00ac P13 x13)",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.1132988929748535
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.2307000160217285
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 78.59961485862732
+    }
+  },
+  {
+    "goal": "(((A14 \u27f6 B14) \u2227 (B14 \u27f6 C14)) \u27f6 (A14 \u27f6 C14))",
+    "defaults": {
+      "success": true,
+      "proof": "by simp",
+      "time_s": 2.113136053085327
+    },
+    "sledge": {
+      "success": true,
+      "proof": "by presburger",
+      "time_s": 4.133133172988892
+    },
+    "ours": {
+      "success": true,
+      "outline": "by simp",
+      "needed": [
+        "outline",
+        "fill"
+      ],
+      "log": [
+        {
+          "stage": "outline",
+          "n_sorry": 1
+        },
+        {
+          "stage": "fill",
+          "ok": true,
+          "remaining": 0
+        }
+      ],
+      "time_s": 73.68698692321777
+    }
+  }
+]

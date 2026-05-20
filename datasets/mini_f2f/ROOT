@@ -1,0 +1,9 @@
+session "MiniF2F_Lite" = HOL +
+  options [document = false]
+  sessions
+    "HOL-Number_Theory"
+    "HOL-Computational_Algebra"
+    "HOL-Analysis"
+    "HOL-Library"
+  theories
+    MiniF2F_Lite
